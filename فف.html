@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مهلة سواء للراتب - التصميم الاحترافي</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --primary: #0f172a; /* كحلي ملكي */
+            --accent: #b45309;  /* ذهبي برونزي */
+            --bg-light: #fdfbf7; /* كريمي فاتح */
+            --white: #ffffff;
+            --text-muted: #64748b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #e2e8f0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* حاوية التصميم الرئيسية */
+        .poster-container {
+            width: 100%;
+            max-width: 900px;
+            background-color: var(--bg-light);
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 30px 60px rgba(15, 23, 42, 0.15);
+            position: relative;
+        }
+
+        /* الهيدر */
+        header {
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 60px 40px;
+            text-align: center;
+            position: relative;
+            clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%);
+        }
+
+        header h1 {
+            font-size: 52px;
+            font-weight: 900;
+            letter-spacing: -1px;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 20px;
+            opacity: 0.9;
+        }
+
+        /* المحتوى الرئيسي */
+        .main-content {
+            padding: 40px 60px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* شبكة الأسعار */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: -80px;
+            margin-bottom: 50px;
+        }
+
+        .price-card {
+            background: var(--white);
+            padding: 25px;
+            border-radius: 20px;
+            text-align: center;
+            border: 1px solid rgba(180, 83, 9, 0.1);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+        }
+
+        .price-card .label {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        .price-card .amount {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .price-card .divider {
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent), transparent);
+            margin: 15px 0;
+        }
+
+        .price-card .repay {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        /* قسم الشروط */
+        .section-title {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .section-title h2 {
+            font-size: 32px;
+            color: var(--primary);
+            position: relative;
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+
+        .section-title h2::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background: var(--accent);
+            border-radius: 2px;
+        }
+
+        .conditions-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .condition-item {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            background: rgba(255, 255, 255, 0.5);
+            padding: 20px;
+            border-radius: 15px;
+            border-right: 4px solid var(--accent);
+        }
+
+        .condition-item i {
+            font-size: 24px;
+            color: var(--accent);
+        }
+
+        .condition-item p {
+            font-size: 18px;
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        /* تحذير ناجز */
+        .najiz-alert {
+            background-color: #fef2f2;
+            border: 1px dashed #ef4444;
+            padding: 20px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+
+        .najiz-alert i {
+            color: #ef4444;
+            font-size: 24px;
+        }
+
+        .najiz-alert p {
+            font-size: 16px;
+            color: #991b1b;
+            font-weight: 700;
+        }
+
+        /* الفوتر والتواصل */
+        footer {
+            background-color: #f8fafc;
+            padding: 40px;
+            text-align: center;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .whatsapp-link {
+            background-color: #25d366;
+            color: white;
+            padding: 18px 45px;
+            border-radius: 50px;
+            font-size: 28px;
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            box-shadow: 0 10px 20px rgba(37, 211, 102, 0.2);
+        }
+
+        @media (max-width: 768px) {
+            .conditions-list { grid-template-columns: 1fr; }
+            header h1 { font-size: 38px; }
+            .main-content { padding: 40px 25px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="poster-container">
+        <header>
+            <h1>مسلف</h1>
+            <p>حلول تمويلية فورية.. بمرونة لا تضاهى</p>
+        </header>
+
+        <div class="main-content">
+            <!-- جدول المبالغ -->
+            <div class="pricing-grid">
+                <div class="price-card">
+                    <span class="label">المبلغ المتوفر</span>
+                    <div class="amount">500 ريال</div>
+                    <div class="divider"></div>
+                    <span class="label">التسديد بعد شهر</span>
+                    <div class="repay">650 ريال</div>
+                </div>
+                <div class="price-card">
+                    <span class="label">المبلغ المتوفر</span>
+                    <div class="amount">1,000 ريال</div>
+                    <div class="divider"></div>
+                    <span class="label">التسديد بعد شهر</span>
+                    <div class="repay">1,300 ريال</div>
+                </div>
+                <div class="price-card">
+                    <span class="label">المبلغ المتوفر</span>
+                    <div class="amount">2,000 ريال</div>
+                    <div class="divider"></div>
+                    <span class="label">التسديد بعد شهر</span>
+                    <div class="repay">2,600 ريال</div>
+                </div>
+                <div class="price-card">
+                    <span class="label">المبلغ المتوفر</span>
+                    <div class="amount">5,000 ريال</div>
+                    <div class="divider"></div>
+                    <span class="label">التسديد بعد شهر</span>
+                    <div class="repay">6,500 ريال</div>
+                </div>
+            </div>
+
+            <!-- الشروط -->
+            <div class="section-title">
+                <h2>الشروط والأحكام</h2>
+            </div>
+
+            <div class="conditions-list">
+                <div class="condition-item">
+                    <i class="fa-solid fa-calendar-check"></i>
+                    <p>موعد السداد مع الراتب</p>
+                </div>
+                <div class="condition-item">
+                    <i class="fa-solid fa-user-tie"></i>
+                    <p>لموظفي القطاعين العام والخاص</p>
+                </div>
+                <div class="condition-item">
+                    <i class="fa-solid fa-scale-balanced"></i>
+                    <p>وفق الضوابط الشرعية</p>
+                </div>
+                <div class="condition-item">
+                    <i class="fa-solid fa-bolt"></i>
+                    <p>تنفيذ رقمي سريع</p>
+                </div>
+            </div>
+
+            <div class="najiz-alert">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+                <p>يشترط عدم وجود أي قضايا مالية عبر بوابة ناجز (قيد التنفيذ أو منتهية).</p>
+            </div>
+        </div>
+
+        <footer>
+            <p style="margin-bottom: 20px; font-weight: 700; color: var(--primary);">للتواصل والطلب:</p>
+            <a href="https://wa.me/966579538733" class="whatsapp-link">
+                <i class="fa-brands fa-whatsapp"></i>
+                0579538733
+            </a>
+        </footer>
+    </div>
+
+</body>
+</html>
